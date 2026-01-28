@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Planner</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:linear-gradient(135deg,#fce7f3,#e0f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.app{
+    width:900px;
+    height:540px;
+    background:#ffffffcc;
+    border-radius:25px;
+    display:grid;
+    grid-template-columns:1fr 1.3fr;
+    gap:20px;
+    padding:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 25px 45px rgba(0,0,0,.2);
+}
+
+/* LEFT */
+.left{
+    background:linear-gradient(180deg,#fde2f3,#e0f2fe);
+    border-radius:20px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    position:relative;
+    overflow:hidden;
+}
+
+.left::before{
+    content:"";
+    position:absolute;
+    width:140px;height:140px;
+    background:#bbf7d0;
+    border-radius:50%;
+    top:-40px;right:-40px;
+    opacity:.4;
+}
+.left::after{
+    content:"";
+    position:absolute;
+    width:90px;height:90px;
+    background:#fbcfe8;
+    border-radius:50%;
+    bottom:-30px;left:-30px;
+    opacity:.5;
+}
+
+.card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:16px;
+    z-index:1;
+}
+
+.card h3{
+    margin:0 0 12px;
+    font-size:16px;
+    color:#6d28d9;
+}
+
+.date-single{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#f1f5f9;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* HABIT */
+.habit{
+    background:linear-gradient(135deg,#dcfce7,#fef9c3);
+    border-radius:18px;
+    padding:15px;
+    z-index:1;
+}
+
+.habit-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#ffffffaa;
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+/* RIGHT */
+.right{
+    background:linear-gradient(180deg,#ecfeff,#fef3c7);
+    border-radius:20px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+}
+
+.right h2{
+    margin:0 0 15px;
+    font-size:18px;
+    color:#0f766e;
+}
+
+.input-area{
+    display:flex;
+    gap:10px;
+}
+
+input[type=text]{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    background:#ffffff;
+}
+
+button{
+    padding:12px 16px;
+    border:none;
+    border-radius:12px;
+    background:#93c5fd;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+button:hover{background:#60a5fa}
+
+ul{
+    list-style:none;
+    padding:0;
+    margin-top:15px;
+    overflow-y:auto;
+}
+
+li{
+    background:#ffffff;
+    padding:12px;
+    border-radius:14px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+li.done{
+    background:#bbf7d0;
+    text-decoration:line-through;
+    color:#166534;
+}
+
+.todo-left{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.del{
+    background:#fda4af;
+    font-size:12px;
+    padding:8px 10px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <!-- LEFT -->
+    <div class="left">
+        <div class="card">
+            <h3>Date</h3>
+            <input type="date" class="date-single">
+        </div>
+
+        <div class="habit">
+            <div class="habit-item"><input type="checkbox"> Minum air</div>
+            <div class="habit-item"><input type="checkbox"> Stretching</div>
+            <div class="habit-item"><input type="checkbox"> Baca</div>
+            <div class="habit-item"><input type="checkbox"> Tidur cukup</div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <h2>Tasks</h2>
+
+        <div class="input-area">
+            <input type="text" id="taskInput" placeholder="Add task">
+            <button onclick="addTask()">+</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script>
+function addTask(){
+    let input=document.getElementById("taskInput");
+    if(!input.value)return;
+
+    let li=document.createElement("li");
+    li.innerHTML=`
+        <div class="todo-left">
+            <input type="checkbox" onchange="this.closest('li').classList.toggle('done')">
+            <span>${input.value}</span>
+        </div>
+        <button class="del" onclick="this.parentElement.remove()">x</button>
+    `;
+    taskList.appendChild(li);
+    input.value="";
+}
+</script>
+
+</body>
+</html>
